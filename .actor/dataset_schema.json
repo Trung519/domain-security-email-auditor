@@ -1,0 +1,197 @@
+{
+  "actorSpecification": 1,
+  "title": "Domain Security, SSL/TLS, DNS & Email Auth Results",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "domain": { "type": "string", "title": "Domain" },
+      "apexDomain": { "type": "string", "title": "Apex Domain" },
+      "auditedUrl": { "type": "string", "title": "Audited URL" },
+      "finalUrl": { "type": "string", "title": "Final URL" },
+      "status": { "type": "string", "title": "Audit Status" },
+      "error": { "type": ["string", "null"], "title": "Error" },
+      "overallScore": { "type": "number", "title": "Security Score (0-100)" },
+      "grade": { "type": "string", "title": "Grade" },
+      "riskLevel": { "type": "string", "title": "Risk Level" },
+      "emailAuthScore": { "type": "number", "title": "Email Auth Score (0-30)" },
+      "tlsScore": { "type": "number", "title": "TLS Score (0-25)" },
+      "headersScore": { "type": "number", "title": "Headers Score (0-25)" },
+      "dnsScore": { "type": "number", "title": "DNS Score (0-10)" },
+      "hygieneScore": { "type": "number", "title": "Hygiene Score (0-10)" },
+      "emailProvider": { "type": ["string", "null"], "title": "Email Provider" },
+      "dnsProvider": { "type": ["string", "null"], "title": "DNS Provider" },
+      "spfValid": { "type": "boolean", "title": "SPF Valid" },
+      "spfPolicy": { "type": "string", "title": "SPF Policy" },
+      "spfLookupCount": { "type": "number", "title": "SPF Lookups" },
+      "spfExceedsLimit": { "type": "boolean", "title": "SPF >10 Limit" },
+      "dmarcFound": { "type": "boolean", "title": "DMARC Found" },
+      "dmarcPolicy": { "type": "string", "title": "DMARC Policy" },
+      "dkimFound": { "type": "boolean", "title": "DKIM Found" },
+      "dkimSelectorsFound": { "type": "array", "title": "DKIM Selectors" },
+      "mtaStsFound": { "type": "boolean", "title": "MTA-STS" },
+      "tlsValid": { "type": "boolean", "title": "TLS Valid" },
+      "tlsProtocol": { "type": ["string", "null"], "title": "TLS Protocol" },
+      "tlsDaysRemaining": { "type": ["number", "null"], "title": "TLS Days Left" },
+      "redirectsToHttps": { "type": "boolean", "title": "HTTP->HTTPS" },
+      "hstsEnabled": { "type": "boolean", "title": "HSTS" },
+      "cspEnabled": { "type": "boolean", "title": "CSP" },
+      "securityHeadersCount": { "type": "number", "title": "Security Headers" },
+      "insecureCookiesCount": { "type": "number", "title": "Insecure Cookies" },
+      "caaConfigured": { "type": "boolean", "title": "CAA Configured" },
+      "dnssecEnabled": { "type": "boolean", "title": "DNSSEC" },
+      "securityTxtFound": { "type": "boolean", "title": "security.txt" },
+      "domainExpiryDate": { "type": ["string", "null"], "title": "Domain Expiry" },
+      "domainDaysRemaining": { "type": ["number", "null"], "title": "Domain Days Left" },
+      "criticalIssuesCount": { "type": "number", "title": "Critical Issues" },
+      "highIssuesCount": { "type": "number", "title": "High Issues" },
+      "recommendationsCount": { "type": "number", "title": "Total Findings" },
+      "topRecommendation": { "type": ["string", "null"], "title": "Top Priority Fix" },
+      "durationMs": { "type": "number", "title": "Duration (ms)" },
+      "auditedAt": { "type": "string", "title": "Audited At (ISO)" }
+    },
+    "required": ["domain", "apexDomain", "status", "overallScore", "grade", "riskLevel"]
+  },
+  "views": {
+    "overview": {
+      "title": "Security Posture Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "status",
+          "overallScore",
+          "grade",
+          "riskLevel",
+          "spfPolicy",
+          "dmarcPolicy",
+          "dkimFound",
+          "tlsValid",
+          "tlsDaysRemaining",
+          "hstsEnabled",
+          "cspEnabled",
+          "caaConfigured",
+          "dnssecEnabled",
+          "topRecommendation"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "overallScore": { "label": "Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "riskLevel": { "label": "Risk", "format": "text" },
+          "spfPolicy": { "label": "SPF", "format": "text" },
+          "dmarcPolicy": { "label": "DMARC", "format": "text" },
+          "dkimFound": { "label": "DKIM", "format": "boolean" },
+          "tlsValid": { "label": "TLS OK", "format": "boolean" },
+          "tlsDaysRemaining": { "label": "Cert Days", "format": "number" },
+          "hstsEnabled": { "label": "HSTS", "format": "boolean" },
+          "cspEnabled": { "label": "CSP", "format": "boolean" },
+          "caaConfigured": { "label": "CAA", "format": "boolean" },
+          "dnssecEnabled": { "label": "DNSSEC", "format": "boolean" },
+          "topRecommendation": { "label": "Top Priority Fix", "format": "text" }
+        }
+      }
+    },
+    "emailAuth": {
+      "title": "Email Authentication & Deliverability",
+      "transformation": {
+        "fields": [
+          "domain",
+          "apexDomain",
+          "emailProvider",
+          "spfValid",
+          "spfPolicy",
+          "spfLookupCount",
+          "spfExceedsLimit",
+          "dmarcFound",
+          "dmarcPolicy",
+          "dkimFound",
+          "dkimSelectorsFound",
+          "mtaStsFound"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "apexDomain": { "label": "Apex", "format": "text" },
+          "emailProvider": { "label": "Email Provider", "format": "text" },
+          "spfValid": { "label": "SPF Valid", "format": "boolean" },
+          "spfPolicy": { "label": "SPF Policy", "format": "text" },
+          "spfLookupCount": { "label": "SPF Lookups", "format": "number" },
+          "spfExceedsLimit": { "label": ">10 Lookups", "format": "boolean" },
+          "dmarcFound": { "label": "DMARC", "format": "boolean" },
+          "dmarcPolicy": { "label": "DMARC Policy", "format": "text" },
+          "dkimFound": { "label": "DKIM", "format": "boolean" },
+          "dkimSelectorsFound": { "label": "DKIM Selectors", "format": "array" },
+          "mtaStsFound": { "label": "MTA-STS", "format": "boolean" }
+        }
+      }
+    },
+    "tlsAndHeaders": {
+      "title": "TLS, Security Headers & RDAP",
+      "transformation": {
+        "fields": [
+          "domain",
+          "tlsValid",
+          "tlsProtocol",
+          "tlsDaysRemaining",
+          "redirectsToHttps",
+          "hstsEnabled",
+          "cspEnabled",
+          "securityHeadersCount",
+          "insecureCookiesCount",
+          "securityTxtFound",
+          "domainExpiryDate"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "tlsValid": { "label": "TLS OK", "format": "boolean" },
+          "tlsProtocol": { "label": "Protocol", "format": "text" },
+          "tlsDaysRemaining": { "label": "Cert Days", "format": "number" },
+          "redirectsToHttps": { "label": "HTTP->HTTPS", "format": "boolean" },
+          "hstsEnabled": { "label": "HSTS", "format": "boolean" },
+          "cspEnabled": { "label": "CSP", "format": "boolean" },
+          "securityHeadersCount": { "label": "Headers (/7)", "format": "number" },
+          "insecureCookiesCount": { "label": "Weak Cookies", "format": "number" },
+          "securityTxtFound": { "label": "security.txt", "format": "boolean" },
+          "domainExpiryDate": { "label": "Domain Expiry", "format": "text" }
+        }
+      }
+    },
+    "recommendations": {
+      "title": "Prioritized Security Fixes",
+      "transformation": {
+        "fields": [
+          "domain",
+          "overallScore",
+          "grade",
+          "riskLevel",
+          "criticalIssuesCount",
+          "highIssuesCount",
+          "topRecommendation",
+          "recommendations"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "overallScore": { "label": "Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "riskLevel": { "label": "Risk", "format": "text" },
+          "criticalIssuesCount": { "label": "Critical", "format": "number" },
+          "highIssuesCount": { "label": "High", "format": "number" },
+          "topRecommendation": { "label": "Top Priority Fix", "format": "text" },
+          "recommendations": { "label": "All Recommendations", "format": "array" }
+        }
+      }
+    }
+  }
+}

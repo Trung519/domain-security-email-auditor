@@ -1,0 +1,19 @@
+{
+  "name": "domain-security-email-auditor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Bulk domain security, SSL/TLS certificate, DNS hygiene, OWASP security headers, and SPF/DMARC/DKIM/MTA-STS email authentication auditor.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "apify": "^3.8.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "author": "Pham Quang Trung",
+  "license": "ISC"
+}

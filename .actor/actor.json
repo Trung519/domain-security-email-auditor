@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-security-email-auditor",
+  "title": "Domain Security, SSL/TLS, DNS & Email Auth Auditor",
+  "description": "Bulk audit domain security & email deliverability: recursive SPF 10-lookup check, DMARC, DKIM selectors, MTA-STS/BIMI, TLS 1.3 & cert expiry, OWASP security headers & cookies, CAA, DNSSEC, security.txt, and IANA RDAP expiry with a 0-100 score.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

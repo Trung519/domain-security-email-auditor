@@ -1,0 +1,107 @@
+{
+  "title": "Domain Security, SSL/TLS, DNS & Email Auth Auditor Input",
+  "description": "Provide one or more domains or URLs to audit for DNS hygiene, SPF/DMARC/DKIM/MTA-STS email authentication, SSL/TLS certificates, OWASP HTTP security headers, cookies, security.txt, DNSSEC, and RDAP domain expiry.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targets": {
+      "title": "Domains or URLs",
+      "type": "array",
+      "description": "List of bare domains (e.g. stripe.com) or URLs (e.g. https://apify.com) to audit. Automatically normalized and deduplicated.",
+      "editor": "stringList",
+      "prefill": [
+        "apify.com",
+        "stripe.com",
+        "cloudflare.com"
+      ]
+    },
+    "startUrls": {
+      "title": "Start URLs (Apify request list format, optional)",
+      "type": "array",
+      "description": "Optional list of URL objects in standard Apify format. Merged and deduplicated with Domains or URLs.",
+      "editor": "requestListSources"
+    },
+    "maxDomains": {
+      "sectionCaption": "Scope & Concurrency",
+      "title": "Max domains to audit",
+      "type": "integer",
+      "description": "Upper limit on unique targets audited in a single run.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "Number of domains audited in parallel.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "timeoutMs": {
+      "title": "Request timeout (ms)",
+      "type": "integer",
+      "description": "Network timeout in milliseconds for DNS, TLS, RDAP, and HTTP probes.",
+      "default": 10000,
+      "minimum": 2000,
+      "maximum": 30000
+    },
+    "maxRetries": {
+      "title": "Retries per HTTP request",
+      "type": "integer",
+      "description": "Automatic retries with backoff for transient network failures, HTTP 429, or 5xx responses.",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "checkEmailAuth": {
+      "sectionCaption": "Audit Modules",
+      "title": "Audit Email Auth (SPF, DMARC, DKIM, MTA-STS, BIMI)",
+      "type": "boolean",
+      "description": "Inspect MX provider, recursive SPF 10-DNS-lookup count, DMARC enforcement, common DKIM selectors, MTA-STS, TLS-RPT, and BIMI.",
+      "default": true
+    },
+    "checkTls": {
+      "title": "Audit SSL/TLS Certificate & HTTPS Redirect",
+      "type": "boolean",
+      "description": "Perform a live TLS handshake on port 443 to verify protocol version, cipher, chain trust, expiry countdown, SAN match, and HTTP-to-HTTPS redirect.",
+      "default": true
+    },
+    "checkHttpHeaders": {
+      "title": "Audit HTTP Security Headers, Cookies & security.txt",
+      "type": "boolean",
+      "description": "Grade HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP/CORP, Set-Cookie flags, CORS, and /.well-known/security.txt.",
+      "default": true
+    },
+    "checkDnssec": {
+      "title": "Check DNSSEC via DNS-over-HTTPS",
+      "type": "boolean",
+      "description": "Verify whether the domain has DNSSEC signed and validated (AD flag via Cloudflare DoH).",
+      "default": true
+    },
+    "checkRdap": {
+      "title": "Check RDAP Domain Registration & Expiry",
+      "type": "boolean",
+      "description": "Query the authoritative IANA-bootstrapped RDAP server for registrar, registration age, expiration countdown, and transfer lock status.",
+      "default": true
+    },
+    "customDkimSelectors": {
+      "sectionCaption": "Advanced Options",
+      "title": "Custom DKIM selectors",
+      "type": "array",
+      "description": "Optional additional DKIM selector names to probe alongside the built-in common selectors (google, selector1, selector2, default, k1, s1, etc.).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "custom1"
+      ]
+    },
+    "userAgent": {
+      "title": "HTTP User-Agent",
+      "type": "string",
+      "description": "User-Agent header sent during public HTTP/HTTPS and RDAP probes.",
+      "editor": "textfield",
+      "default": "Mozilla/5.0 (compatible; DomainSecurityAuditor/1.0; +https://apify.com)"
+    }
+  }
+}

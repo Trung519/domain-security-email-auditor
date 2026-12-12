@@ -1,0 +1,44 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Domain Security & Email Auth Audit Output",
+  "description": "Structured per-domain cybersecurity, TLS/SSL, DNS, and email authentication results across overview, email-auth, TLS/headers, and recommendations views plus AUDIT_SUMMARY.",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Security Posture Overview",
+      "description": "Per-domain scores (0-100), grades (A+ to F), risk levels, SPF/DMARC/DKIM status, TLS validity, security headers, and top fix.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "emailAuth": {
+      "type": "string",
+      "title": "Email Authentication & Deliverability",
+      "description": "MX provider, SPF recursive lookup counts, DMARC policy, DKIM selectors found, and MTA-STS status.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=emailAuth"
+    },
+    "tlsAndHeaders": {
+      "type": "string",
+      "title": "TLS, Security Headers & RDAP",
+      "description": "TLS version, cert expiry countdown, HTTPS redirect, HSTS, CSP, cookies, security.txt, and domain expiry.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=tlsAndHeaders"
+    },
+    "recommendations": {
+      "type": "string",
+      "title": "Prioritized Security Fixes",
+      "description": "Ranked remediation recommendations sorted by severity (critical, high, medium, low).",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=recommendations"
+    },
+    "fullDataset": {
+      "type": "string",
+      "title": "Full Audit JSON Dataset",
+      "description": "Complete raw audit JSON including all DNS records, SPF recursion tree, TLS certificate details, header values, RDAP metadata, and findings.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Audit Summary",
+      "description": "Aggregate metrics across all audited domains in this run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/AUDIT_SUMMARY"
+    }
+  }
+}
